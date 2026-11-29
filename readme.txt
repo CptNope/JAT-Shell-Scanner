@@ -4,7 +4,7 @@ Tags: security, malware, scanner, webshell, vulnerability
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.0
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -106,6 +106,9 @@ Use the [support forum](https://wordpress.org/support/plugin/jat-shell-scanner/)
 
 == Changelog ==
 
+= 1.8.1 =
+* JAT Site Shield's own two-factor key file (wp-content/jatss-key.php) is no longer reported as a High finding. It is recognised by its exact contents and listed under Everything as expected; a file with that name and any other code in it is still reported.
+
 = 1.8.0 =
 * Copy summary: a plain-language summary of the whole scan to paste into a support ticket for your host or developer. It gives the result in one sentence, each Critical and High finding with where it is and what to do, and your site, PHP and WordPress versions, scan date and the CVE numbers. It leaves out file contents, passwords and personal data. Also available as a text download and with wp jat-shell scan --format=host. Suggested by Varun Dubey.
 * When your host has turned on every temporary protection but PHP is still unpatched, the result now says so plainly, and so do the message for your host and the summary. The result stays Vulnerable until PHP is updated. Suggested by Kira AI.
@@ -148,6 +151,9 @@ Use the [support forum](https://wordpress.org/support/plugin/jat-shell-scanner/)
 The full history is in [CHANGELOG.md](https://github.com/CptNope/JAT-Shell-Scanner/blob/main/CHANGELOG.md).
 
 == Upgrade Notice ==
+
+= 1.8.1 =
+Stops flagging JAT Site Shield's own key file as a possible break-in.
 
 = 1.8.0 =
 Adds a plain-language summary to send your host, and says clearly when temporary protections are on but PHP is still unpatched.

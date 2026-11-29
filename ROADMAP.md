@@ -2,6 +2,10 @@
 
 What's planned for JAT Shell Scanner. Ideas come from users, so if you'd like something added, [open an issue](https://github.com/CptNope/jat-shell-scanner/issues).
 
+## Done in 1.8.1
+
+- **JAT Site Shield's key file is recognised** ([1.8.1](CHANGELOG.md#181--2026-11-29)): `wp-content/jatss-key.php` with Site Shield's exact layout is listed as expected instead of High; look-alikes are still reported.
+
 ## Done in 1.8.0
 
 Both items below shipped in [1.8.0](CHANGELOG.md#180--2026-11-23). Thank you to everyone who suggested them.
@@ -53,14 +57,5 @@ Found while checking a site after a host move. The core check compares each core
 - Skip files WordPress itself allows to be absent (for example `wp-config-sample.php`, `readme.html`, `license.txt`), and keep the existing "couldn't get checksums" message when the list can't be fetched.
 - Group long lists like modified files already are ("N more missing core files").
 - Add tests: nothing missing, one missing, many missing, and an allowed-absent file.
-
-### Recognise JAT Site Shield's own key file
-
-Found on a site that runs both plugins. JAT Site Shield can keep its two-factor encryption key in `wp-content/jatss-key.php` (its older key file; `anshield-key.php` before the rename), and the scanner reports it as High: *"PHP doesn't normally live here."* That alarms people over a file their own security plugin created.
-
-- Don't flag `jatss-key.php` or `anshield-key.php` when the file has Site Shield's layout: an optional `ABSPATH` guard and a single `return '<64 hex characters>';`, nothing else.
-- If a file with one of those names has any other contents, keep reporting it as High, so the name can't be used to hide a backdoor.
-- Show it under **Everything** as "JAT Site Shield's key file (expected)".
-- Add tests: genuine key file, look-alike file with code in it, and Site Shield not installed.
 
 Suggestions welcome in the [issues](https://github.com/CptNope/jat-shell-scanner/issues).

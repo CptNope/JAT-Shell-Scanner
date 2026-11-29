@@ -381,6 +381,24 @@ class WP2SS_Scanner {
 	}
 
 	/**
+	 * JAT Site Shield's two-factor key file (wp-content/jatss-key.php, or
+	 * anshield-key.php from before its rename). Recognised by its exact layout:
+	 * an optional ABSPATH guard, comment lines, and a single return of 64 hex
+	 * characters. Any other code under that name is not accepted, so the name
+	 * can't be used to hide a backdoor.
+	 *
+	 * @param string $name File name.
+	 * @param string $code File contents.
+	 * @return bool
+	 */
+	public static function is_site_shield_key( $name, $code ) {
+		if ( ! in_array( $name, array( 'jatss-key.php', 'anshield-key.php' ), true ) || strlen( (string) $code ) > 1024 ) {
+			return false;
+		}
+		return (bool) preg_match( "/\\A<\\?php[ \\t]*\\R(?:[ \\t]*defined\\(\\s*'ABSPATH'\\s*\\)\\s*\\|\\|\\s*exit\\s*;[ \\t]*\\R)?(?:[ \\t]*\\/\\/[^\\r\\n]*\\R)*[ \\t]*return '[a-f0-9]{64}';\\s*\\z/", (string) $code );
+	}
+
+	/**
 	 * A "PHP" file that can't run anything: it only answers 404 (or exits) and
 	 * stops, and the rest is plain data. Plugins use this to keep keys and
 	 * settings out of reach of the web. Nothing after the guard is executed.
@@ -1846,6 +1864,12 @@ class WP2SS_Scanner {
 
 		$mtime = (int) @filemtime( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 		$whole = is_string( $code ) && $size <= self::MAX_READ;
+
+		// JAT Site Shield's own key file: expected, listed under Everything only.
+		if ( $in_cr && $whole && self::is_site_shield_key( $name, $code ) ) {
+			$this->add( 'info', 'file', "JAT Site Shield’s key file (expected): $show", 'JAT Site Shield keeps its two-factor encryption key here. It only holds the key and runs no other code. Keep it with your backups: without it, two-factor has to be reset for every user.', $path, '', $sha1 );
+			return;
+		}
 
 		// PHP inside data folders, or loose in wp-content itself.
 		if ( ( $data || $in_cr ) && ! ( $whole && self::is_empty_php( $code ) ) && ! preg_match( $this->sig['data_allow'], $sub ) && ! ( $in_cr && in_array( $name, $this->sig['content_root_allow'], true ) ) ) {
