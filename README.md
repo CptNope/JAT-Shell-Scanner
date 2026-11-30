@@ -14,7 +14,7 @@
 
 ### [Install from WordPress.org](https://wordpress.org/plugins/jat-shell-scanner/) · [⬇️ Download the zip](https://github.com/CptNope/JAT-Shell-Scanner/releases/latest/download/jat-shell-scanner.zip)
 
-**Current version: 1.8.0** (November 23, 2026) · [What's new](#whats-new) · [Full changelog](CHANGELOG.md) · [Wiki](https://github.com/CptNope/JAT-Shell-Scanner/wiki)
+**Current version: 1.8.1** (November 29, 2026) · [What's new](#whats-new) · [Full changelog](CHANGELOG.md) · [Wiki](https://github.com/CptNope/JAT-Shell-Scanner/wiki)
 
 Free · scans only read · optional one-click fixes you can undo · self-hosted fleet dashboard · no account · nothing sent to us
 
@@ -33,6 +33,7 @@ By [Jeremy Anderson](https://jeremyanderson.tech/) · [Plugin page and docs](htt
 
 | Version | Highlights |
 |---|---|
+| **1.8.1** | **JAT Site Shield's key file isn't flagged any more.** Its two-factor key file in wp-content is recognised by its exact contents and listed as expected; a file with that name and any other code is still reported. |
 | **1.8.0** | **A summary to send your host.** **Copy summary** (next to **Download report**) gives a plain-language summary of the whole scan that you can paste into a support ticket as it is: the result in one sentence, each Critical and High finding with where it is and what to do, plus your site, PHP and WordPress versions, scan date and the CVE numbers. No file contents, passwords or personal data. Also `wp jat-shell scan --format=host`. And when your host has turned on every temporary protection but PHP is still unpatched, the result now says so plainly, so nobody mistakes the protections for the fix. Both suggested on Bluesky |
 | **1.7.1** | **Spanish translation** of the whole interface, by Jean Berrios ([@jeanberrios](https://profiles.wordpress.org/jeanberrios/)) |
 | **1.7.0** | **Far fewer false alarms**: files newly installed plugins keep in uploads or cache, half-unpacked updates in `wp-content/upgrade`, plugin-made must-use files and drop-ins, and security firewalls or host tools loaded before every page are recognised. Ordinary code (a method named `exec()`, saving custom CSS) no longer matches webshell signatures. New PHP2Shell honeypot indicators and wp2shell persistence indicators; a reminder for WordPress's October 28 security release |
@@ -350,7 +351,7 @@ WordPress: 7.1.3
 PHP: 8.3.10, PHP-FPM
 Scanned: 2026-11-24 01:26 UTC
 Checked for: PHP2Shell (CVE-2026-109618, CVE-2026-109619, CVE-2026-115560) and wp2shell (CVE-2026-63030, CVE-2026-60137)
-Scanner: JAT Shell Scanner 1.8.0 (https://wordpress.org/plugins/jat-shell-scanner/)
+Scanner: JAT Shell Scanner 1.8.1 (https://wordpress.org/plugins/jat-shell-scanner/)
 ```
 
 ```mermaid

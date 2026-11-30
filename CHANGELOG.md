@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.8.1] — 2026-11-29
+
+### Fixed
+- JAT Site Shield's two-factor key file (`wp-content/jatss-key.php`, or `anshield-key.php` from before its rename) was reported as High, *"PHP doesn't normally live here"*, which alarmed people over a file their own security plugin wrote. `WP2SS_Scanner::is_site_shield_key()` now recognises its exact layout (an optional `ABSPATH` guard, comment lines and a single `return '<64 hex characters>';`) and lists it under **Everything** as "JAT Site Shield's key file (expected)". A file with one of those names and any other contents is still reported as before. Found on jeremyanderson.tech, which runs both plugins. Tests: `tests/site-shield-key.php`, run in CI.
+
 ## [1.8.0] — 2026-11-23
 
 Both changes were suggested on Bluesky; thank you.
