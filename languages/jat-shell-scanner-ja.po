@@ -1,0 +1,1497 @@
+# Copyright (C) 2026 Jeremy Anderson Tech
+# This file is distributed under the MIT.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAT Shell Scanner 1.8.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jat-shell-scanner\n"
+"POT-Creation-Date: 2026-11-24T01:28:01+00:00\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: jat-shell-scanner\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: jat-shell-scanner.php
+#: includes/class-admin.php:92
+#: includes/class-admin.php:93
+#: includes/class-admin.php:204
+msgid "JAT Shell Scanner"
+msgstr "JAT Shell Scanner"
+
+#. Plugin URI of the plugin
+#: jat-shell-scanner.php
+msgid "https://jeremyanderson.tech/project/jat-shell-scanner/"
+msgstr "https://jeremyanderson.tech/project/jat-shell-scanner/"
+
+#. Description of the plugin
+#: jat-shell-scanner.php
+msgid "Checks whether your site is exposed to — or was broken into through — PHP2Shell (CVE-2026-109618 / CVE-2026-109619, critical bugs in PHP itself) and wp2shell (CVE-2026-63030 / CVE-2026-60137, a WordPress core bug). Looks at your PHP and WordPress versions, webshells, rogue admins, changed files and server logs. Scans only read; one-click fixes (quarantine, removing admin rights) are optional and can be undone. Includes a self-hosted fleet dashboard for many sites, with alerts."
+msgstr ""
+"サイトが PHP2Shell（CVE-2026-109618 / CVE-2026-109619、PHP 本体の重大なバグ）や wp2shell（CVE-2026-63030 / CVE-2026-60137、WordPress コアのバグ）の影響を受けるか、またはそれらを通じて侵入されていないかを確認します。PHP と WordPress のバージョン、Web シェル、不審な管理者、変更されたファイル、サーバーログを調べます。スキャンは読み取りのみで、ワンクリック修正（隔離、管理者権限の削除）は任意で、元に戻せます。多数のサイトをまとめて管理でき、アラートも出せるセルフホスト型のフリートダッシュボードも備えています。"
+
+#. Author of the plugin
+#: jat-shell-scanner.php
+msgid "Jeremy Anderson Tech"
+msgstr "Jeremy Anderson Tech"
+
+#. Author URI of the plugin
+#: jat-shell-scanner.php
+msgid "https://jeremyanderson.tech"
+msgstr "https://jeremyanderson.tech"
+
+#: includes/class-admin.php:45
+#: includes/class-admin.php:53
+msgid "You are not allowed to do that."
+msgstr "この操作は許可されていません。"
+
+#: includes/class-admin.php:59
+msgid "Your session expired. Reload the page and try again."
+msgstr "セッションの有効期限が切れました。ページを再読み込みして、もう一度お試しください。"
+
+#: includes/class-admin.php:101
+msgid "Scan"
+msgstr "スキャン"
+
+#: includes/class-admin.php:118
+#: includes/class-admin.php:139
+msgid "Documentation"
+msgstr "ドキュメント"
+
+#: includes/class-admin.php:119
+msgid "Support"
+msgstr "サポート"
+
+#: includes/class-admin.php:120
+msgid "Hire the author"
+msgstr "作者に依頼する"
+
+#: includes/class-admin.php:131
+msgid "About this plugin"
+msgstr "このプラグインについて"
+
+#: includes/class-admin.php:133
+msgid "Free and open source, by Jeremy Anderson."
+msgstr "Jeremy Anderson によるフリーのオープンソースソフトウェアです。"
+
+#: includes/class-admin.php:134
+msgid "Need hands-on help with a vulnerable or hacked WordPress site, or a site built to stay secure? I build and look after WordPress sites."
+msgstr ""
+"脆弱性のある、または改ざんされた WordPress サイトの対応や、安全に運用できるサイトの構築でお困りですか？ WordPress サイトの制作と運用を行っています。"
+
+#: includes/class-admin.php:137
+msgid "Book a call"
+msgstr "相談の予約"
+
+#: includes/class-admin.php:138
+msgid "Services"
+msgstr "サービス"
+
+#: includes/class-admin.php:140
+msgid "Report a problem"
+msgstr "問題を報告"
+
+#: includes/class-admin.php:160
+msgid "Starting scan…"
+msgstr "スキャンを開始しています…"
+
+#: includes/class-admin.php:161
+msgid "Checking PHP, WordPress, plugins, users and the database…"
+msgstr "PHP、WordPress、プラグイン、ユーザー、データベースを確認しています…"
+
+#: includes/class-admin.php:162
+msgid "Scanning files…"
+msgstr "ファイルをスキャンしています…"
+
+#: includes/class-admin.php:163
+msgid "Verifying WordPress core files…"
+msgstr "WordPress コアファイルを検証しています…"
+
+#: includes/class-admin.php:164
+msgid "Verifying plugin files…"
+msgstr "プラグインファイルを検証しています…"
+
+#: includes/class-admin.php:165
+msgid "Reading the server logs…"
+msgstr "サーバーログを読み込んでいます…"
+
+#: includes/class-admin.php:166
+msgid "Done. Loading results…"
+msgstr "完了しました。結果を読み込んでいます…"
+
+#: includes/class-admin.php:167
+msgid "The scan stopped:"
+msgstr "スキャンが停止しました："
+
+#: includes/class-admin.php:168
+msgid "Retrying…"
+msgstr "再試行しています…"
+
+#: includes/class-admin.php:169
+msgid "Waiting for another scan in progress…"
+msgstr "実行中の別のスキャンが終わるのを待っています…"
+
+#: includes/class-admin.php:170
+msgid "Copied"
+msgstr "コピーしました"
+
+#: includes/class-admin.php:171
+msgid "Working…"
+msgstr "処理中…"
+
+#: includes/class-admin.php:172
+msgid "Delete this for good? This can’t be undone."
+msgstr "完全に削除しますか？ この操作は元に戻せません。"
+
+#: includes/class-admin.php:190
+msgid "Findings"
+msgstr "検出結果"
+
+#: includes/class-admin.php:191
+#: includes/class-fixes.php:99
+msgid "Quarantine"
+msgstr "隔離"
+
+#: includes/class-admin.php:192
+msgid "Fleet"
+msgstr "フリート"
+
+#: includes/class-admin.php:193
+msgid "Settings"
+msgstr "設定"
+
+#. translators: %d: number of quarantined items or undoable fixes
+#: includes/class-admin.php:200
+#, php-format
+msgid "Quarantine (%d)"
+msgstr "隔離 (%d)"
+
+#: includes/class-admin.php:213
+msgid "Scanner sections"
+msgstr "スキャナーのセクション"
+
+#: includes/class-admin.php:236
+msgid "Run your first scan to see findings here."
+msgstr "最初のスキャンを実行すると、ここに検出結果が表示されます。"
+
+#: includes/class-admin.php:251
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+#: includes/class-admin.php:252
+msgid "Done. Everything that was moved is in the Quarantine tab, where you can undo it."
+msgstr "完了しました。移動したものはすべて「隔離」タブにあり、元に戻せます。"
+
+#: includes/class-admin.php:253
+msgid "Fleet settings saved."
+msgstr "フリートの設定を保存しました。"
+
+#: includes/class-admin.php:254
+msgid "Report sent to the hub."
+msgstr "ハブにレポートを送信しました。"
+
+#: includes/class-admin.php:255
+msgid "New fleet key created. Member sites must be given the new key before they can report again."
+msgstr "新しいフリートキーを作成しました。メンバーサイトが再びレポートを送るには、新しいキーを設定する必要があります。"
+
+#: includes/class-admin.php:256
+msgid "Site removed from the fleet list."
+msgstr "フリート一覧からサイトを削除しました。"
+
+#: includes/class-admin.php:257
+msgid "Alert settings saved."
+msgstr "アラートの設定を保存しました。"
+
+#: includes/class-admin.php:258
+msgid "Test alert sent. Check your inbox or chat channel."
+msgstr "テストアラートを送信しました。受信トレイまたはチャットチャンネルを確認してください。"
+
+#: includes/class-admin.php:259
+msgid "The list is empty. Sites reappear (and register again) with their next report."
+msgstr "一覧は空です。サイトは次回のレポート送信時に再び表示（再登録）されます。"
+
+#: includes/class-admin.php:260
+msgid "Scan requested. Sites pick this up within an hour (sites on version 1.2 or older can’t; scan those yourself)."
+msgstr ""
+"スキャンを依頼しました。サイトは 1 時間以内に実行します（バージョン 1.2 以前のサイトは対応していないため、各サイトで直接スキャンしてください）。"
+
+#: includes/class-admin.php:315
+msgid "Your host has turned on the temporary protections, but PHP itself is still vulnerable. Ask them to update PHP."
+msgstr ""
+"ホスティング側で一時的な保護策は有効になっていますが、PHP 自体にはまだ脆弱性があります。ホスティング会社に PHP の更新を依頼してください。"
+
+#: includes/class-admin.php:322
+msgid "Someone has very likely broken in."
+msgstr "侵入された可能性が非常に高い状態です。"
+
+#: includes/class-admin.php:325
+msgid "Something here looks like a break-in. Check it today."
+msgstr "侵入の疑いがある箇所があります。今日中に確認してください。"
+
+#: includes/class-admin.php:328
+msgid "Both PHP and WordPress are open to attack. No signs anyone got in."
+msgstr "PHP と WordPress のどちらも攻撃を受ける可能性があります。侵入の形跡はありません。"
+
+#: includes/class-admin.php:331
+msgid "PHP is open to attack. No signs anyone got in."
+msgstr "PHP が攻撃を受ける可能性があります。侵入の形跡はありません。"
+
+#: includes/class-admin.php:334
+msgid "WordPress is open to attack. No signs anyone got in."
+msgstr "WordPress が攻撃を受ける可能性があります。侵入の形跡はありません。"
+
+#: includes/class-admin.php:337
+msgid "Probably safe — your host needs to confirm PHP is patched."
+msgstr "おそらく安全です。PHP が修正済みかどうか、ホスティング会社に確認してください。"
+
+#: includes/class-admin.php:340
+msgid "No break-in found. A few things are worth a look."
+msgstr "侵入は見つかりませんでした。いくつか確認しておきたい点があります。"
+
+#: includes/class-admin.php:342
+msgid "Both doors are shut and nobody got in."
+msgstr "どちらの入口も閉じており、侵入もありません。"
+
+#. translators: 1: time ago, 2: number of PHP files, 3: duration in seconds
+#: includes/class-admin.php:366
+#, php-format
+msgid "Scanned %1$s ago — %2$s PHP files in %3$ss."
+msgstr "%1$s前にスキャンしました。PHP ファイル %2$s 件を %3$s 秒で処理しました。"
+
+#: includes/class-admin.php:372
+msgid "That’s over a month ago — scan again."
+msgstr "1 か月以上前のスキャンです。もう一度スキャンしてください。"
+
+#: includes/class-admin.php:377
+msgid "Is the door open, and did anyone come in?"
+msgstr "入口は開いていませんか？ 誰かが侵入していませんか？"
+
+#: includes/class-admin.php:378
+msgid "This checks whether PHP2Shell (a bug in PHP) or wp2shell (a bug in WordPress) can be used against this site, and looks for signs someone already did. It only reads — it changes nothing unless you click a fix."
+msgstr ""
+"PHP2Shell（PHP のバグ）や wp2shell（WordPress のバグ）がこのサイトに悪用される可能性があるか、また、すでに悪用された形跡がないかを確認します。読み取りのみを行い、修正をクリックしない限り何も変更しません。"
+
+#: includes/class-admin.php:385
+#: includes/class-admin.php:530
+#: includes/class-admin.php:910
+msgid "Scan again"
+msgstr "再スキャン"
+
+#: includes/class-admin.php:385
+msgid "Scan now"
+msgstr "今すぐスキャン"
+
+#: includes/class-admin.php:388
+msgid "A plain-language summary to send to your host or developer. It leaves out file contents, passwords and personal data."
+msgstr "ホスティング会社や開発者に送れる、わかりやすい要約です。ファイルの内容、パスワード、個人情報は含まれません。"
+
+#: includes/class-admin.php:388
+#: includes/class-admin.php:551
+msgid "Copy summary"
+msgstr "要約をコピー"
+
+#: includes/class-admin.php:389
+msgid "Download report"
+msgstr "レポートをダウンロード"
+
+#: includes/class-admin.php:400
+msgid "Cancel scan"
+msgstr "スキャンをキャンセル"
+
+#: includes/class-admin.php:410
+msgid "PHP2Shell"
+msgstr "PHP2Shell"
+
+#: includes/class-admin.php:413
+#: includes/class-admin.php:431
+msgid "Patched"
+msgstr "修正済み"
+
+#: includes/class-admin.php:414
+#: includes/class-admin.php:432
+msgid "Open to attack"
+msgstr "攻撃を受ける可能性あり"
+
+#: includes/class-admin.php:415
+msgid "Ask your host"
+msgstr "ホスティング会社に確認"
+
+#: includes/class-admin.php:416
+msgid "Not checked"
+msgstr "未確認"
+
+#: includes/class-admin.php:419
+msgid "This PHP has the fix."
+msgstr "この PHP には修正が含まれています。"
+
+#. translators: %s: fixed PHP version
+#: includes/class-admin.php:421
+#, php-format
+msgid "Needs updating to %s or later. Only your host can usually do this."
+msgstr "%s 以降への更新が必要です。通常はホスティング会社にしか行えません。"
+
+#: includes/class-admin.php:422
+msgid "An operating-system build: it may already carry the fix without a new version number."
+msgstr "OS 提供のビルドです。バージョン番号が変わっていなくても、すでに修正が含まれている場合があります。"
+
+#: includes/class-admin.php:428
+msgid "wp2shell"
+msgstr "wp2shell"
+
+#: includes/class-admin.php:435
+msgid "This version isn’t affected."
+msgstr "このバージョンは影響を受けません。"
+
+#: includes/class-admin.php:436
+msgid "Update to 6.8.6, 6.9.5, 7.0.2 or newer."
+msgstr "6.8.6、6.9.5、7.0.2 以降に更新してください。"
+
+#: includes/class-admin.php:446
+msgid "Signs of a break-in"
+msgstr "侵入の形跡"
+
+#: includes/class-admin.php:447
+msgid "Files, accounts and logs"
+msgstr "ファイル、アカウント、ログ"
+
+#: includes/class-admin.php:450
+msgid "None found"
+msgstr "見つかりません"
+
+#: includes/class-admin.php:451
+msgid "Worth a look"
+msgstr "確認をおすすめ"
+
+#: includes/class-admin.php:452
+#: includes/class-admin.php:1149
+msgid "Suspicious"
+msgstr "不審"
+
+#: includes/class-admin.php:453
+msgid "Break-in found"
+msgstr "侵入を検出"
+
+#: includes/class-admin.php:456
+msgid "No webshells, rogue admins or attack traces."
+msgstr "Web シェル、不審な管理者、攻撃の痕跡はありません。"
+
+#: includes/class-admin.php:507
+msgid "Back up the whole site first"
+msgstr "まずサイト全体をバックアップ"
+
+#: includes/class-admin.php:507
+msgid "Files and database, with your host’s backup tool or a backup plugin. It’s your evidence and your undo button."
+msgstr ""
+"ファイルとデータベースを、ホスティング会社のバックアップツールまたはバックアッププラグインで保存してください。これは証拠であり、元に戻すための手段でもあります。"
+
+#: includes/class-admin.php:510
+msgid "Tell your host or developer"
+msgstr "ホスティング会社や開発者に連絡"
+
+#: includes/class-admin.php:510
+msgid "Send them this summary. It explains what was found and where, in plain words, and leaves out file contents, passwords and personal data."
+msgstr "この要約を送ってください。何がどこで見つかったかをわかりやすく説明しており、ファイルの内容、パスワード、個人情報は含まれません。"
+
+#: includes/class-admin.php:513
+msgid "Ask your host to update PHP"
+msgstr "ホスティング会社に PHP の更新を依頼"
+
+#: includes/class-admin.php:513
+msgid "Ask your host to confirm PHP is patched"
+msgstr "ホスティング会社に PHP が修正済みか確認"
+
+#: includes/class-admin.php:513
+msgid "On most hosting plans only they can. Here’s a message to send them:"
+msgstr "多くのホスティングプランでは、ホスティング会社にしかできません。送信用のメッセージはこちらです："
+
+#: includes/class-admin.php:516
+msgid "Update WordPress"
+msgstr "WordPress を更新"
+
+#: includes/class-admin.php:516
+msgid "Dashboard → Updates. It takes a minute."
+msgstr "ダッシュボード → 更新。1 分ほどで完了します。"
+
+#. translators: %d: number of items
+#: includes/class-admin.php:520
+#, php-format
+msgid "Quarantine %d flagged item"
+msgid_plural "Quarantine %d flagged items"
+msgstr[0] "検出された %d 件を隔離"
+
+#. translators: %d: number of items
+#: includes/class-admin.php:520
+msgid "They’re moved somewhere they can’t run. Nothing is deleted, and each one can be restored from the Quarantine tab."
+msgstr "実行できない場所に移動します。何も削除されず、各項目は「隔離」タブから復元できます。"
+
+#. translators: %d: number of accounts
+#: includes/class-admin.php:524
+#, php-format
+msgid "Check %d unexpected administrator"
+msgid_plural "Check %d unexpected administrators"
+msgstr[0] "想定外の管理者 %d 件を確認"
+
+#. translators: %d: number of accounts
+#: includes/class-admin.php:524
+msgid "If you don’t know an account, use “Remove admin rights” next to it in the findings below."
+msgstr "見覚えのないアカウントは、下の検出結果にある「管理者権限を削除」を使ってください。"
+
+#: includes/class-admin.php:527
+msgid "Change every password and secret key"
+msgstr "すべてのパスワードと秘密鍵を変更"
+
+#: includes/class-admin.php:527
+msgid "Admin passwords, the database password, API keys in plugins, and the salts in wp-config.php. PHP2Shell can leak these from memory."
+msgstr ""
+"管理者のパスワード、データベースのパスワード、プラグイン内の API キー、wp-config.php のソルトが対象です。PHP2Shell はこれらをメモリから漏らすことがあります。"
+
+#: includes/class-admin.php:530
+msgid "Repeat until both doors are shut and no signs are left."
+msgstr "両方の入口が閉じて、形跡がなくなるまで繰り返してください。"
+
+#: includes/class-admin.php:534
+msgid "What to do next"
+msgstr "次の対応"
+
+#: includes/class-admin.php:534
+msgid "Nothing to do"
+msgstr "対応は不要です"
+
+#: includes/class-admin.php:536
+msgid "Automatic scans are on, and you’ll get an email if that changes."
+msgstr "自動スキャンは有効です。状況が変わった場合はメールでお知らせします。"
+
+#: includes/class-admin.php:536
+msgid "Automatic scans are off — turn them on in Settings so you hear about problems."
+msgstr "自動スキャンが無効です。問題に気づけるよう、設定で有効にしてください。"
+
+#: includes/class-admin.php:552
+msgid "Download as text"
+msgstr "テキストでダウンロード"
+
+#: includes/class-admin.php:558
+msgid "Open WordPress updates"
+msgstr "WordPress の更新を開く"
+
+#. translators: %d: count
+#: includes/class-admin.php:563
+#, php-format
+msgid "Quarantine %d item now? You can restore it from the Quarantine tab."
+msgid_plural "Quarantine %d items now? You can restore them from the Quarantine tab."
+msgstr[0] "%d 件を隔離しますか？ 「隔離」タブから復元できます。"
+
+#: includes/class-admin.php:566
+msgid "Quarantine them"
+msgstr "隔離する"
+
+#: includes/class-admin.php:571
+msgid "Get new salts"
+msgstr "新しいソルトを取得"
+
+#. translators: 1: site URL, 2: PHP version, 3: server API, 4: fixed version
+#: includes/class-admin.php:607
+#, php-format
+msgid ""
+"Hello,\n"
+"\n"
+"My website %1$s runs PHP %2$s (%3$s). A security scan says this version is still affected by PHP2Shell (CVE-2026-109618 and CVE-2026-109619), the critical PHP vulnerabilities announced on October 21, 2026.\n"
+"\n"
+"Thank you for turning on the temporary protections from PHP's advisory. They only partly protect, though: PHP itself is still vulnerable.\n"
+"\n"
+"Could you please:\n"
+"1. Update PHP for my site to %4$s (or your patched package), or confirm that the fix for both CVEs has already been applied to this server, and\n"
+"2. Restart PHP afterwards.\n"
+"\n"
+"Could you also let me know whether you've seen any signs of these attacks against my site since October 17, 2026?\n"
+"\n"
+"Thank you!"
+msgstr ""
+"ご担当者様\n"
+"\n"
+"いつもお世話になっております。私のウェブサイト %1$s は PHP %2$s（%3$s）で動作しています。セキュリティスキャンの結果、このバージョンは、2026 年 10 月 21 日に公表された PHP の重大な脆弱性 PHP2Shell（CVE-2026-109618 および CVE-2026-109619）の影響をまだ受けるとのことです。\n"
+"\n"
+"PHP のセキュリティ情報にある一時的な保護策を有効にしていただき、ありがとうございます。ただし、これは部分的な保護にすぎず、PHP 自体にはまだ脆弱性があります。\n"
+"\n"
+"お手数ですが、次の対応をお願いできますでしょうか。\n"
+"1. 私のサイトの PHP を %4$s（または修正済みパッケージ）に更新する、または、両方の CVE の修正がこのサーバーにすでに適用済みであることをご確認いただく\n"
+"2. その後、PHP を再起動する\n"
+"\n"
+"また、2026 年 10 月 17 日以降、私のサイトに対するこれらの攻撃の形跡がなかったかどうかもお知らせください。\n"
+"\n"
+"よろしくお願いいたします。"
+
+#. translators: 1: site URL, 2: PHP version, 3: server API, 4: fixed version
+#: includes/class-admin.php:609
+#, php-format
+msgid ""
+"Hello,\n"
+"\n"
+"My website %1$s runs PHP %2$s (%3$s). A security scan says this version may be affected by PHP2Shell (CVE-2026-109618 and CVE-2026-109619), the critical PHP vulnerabilities announced on October 21, 2026.\n"
+"\n"
+"Could you please:\n"
+"1. Update PHP for my site to %4$s (or your patched package), or confirm that the fix for both CVEs has already been applied to this server, and\n"
+"2. Restart PHP afterwards, and\n"
+"3. Until then, consider the temporary protections from PHP's advisory (memory_limit = -1 enforced with php_admin_value, session.upload_progress.enabled = 0, a low post_max_size and max_input_nesting_level, pm.max_requests = 1) in php.ini or the PHP-FPM pool. These only partly protect.\n"
+"\n"
+"Could you also let me know whether you've seen any signs of these attacks against my site since October 17, 2026?\n"
+"\n"
+"Thank you!"
+msgstr ""
+"ご担当者様\n"
+"\n"
+"いつもお世話になっております。私のウェブサイト %1$s は PHP %2$s（%3$s）で動作しています。セキュリティスキャンの結果、このバージョンは、2026 年 10 月 21 日に公表された PHP の重大な脆弱性 PHP2Shell（CVE-2026-109618 および CVE-2026-109619）の影響を受ける可能性があるとのことです。\n"
+"\n"
+"お手数ですが、次の対応をお願いできますでしょうか。\n"
+"1. 私のサイトの PHP を %4$s（または修正済みパッケージ）に更新する、または、両方の CVE の修正がこのサーバーにすでに適用済みであることをご確認いただく\n"
+"2. その後、PHP を再起動する\n"
+"3. それまでの間、PHP のセキュリティ情報にある一時的な保護策（php_admin_value で memory_limit = -1 を固定、session.upload_progress.enabled = 0、小さめの post_max_size と max_input_nesting_level、pm.max_requests = 1）を php.ini または PHP-FPM プールに設定することをご検討ください。これらは部分的な保護にとどまります。\n"
+"\n"
+"また、2026 年 10 月 17 日以降、私のサイトに対するこれらの攻撃の形跡がなかったかどうかもお知らせください。\n"
+"\n"
+"よろしくお願いいたします。"
+
+#: includes/class-admin.php:617
+msgid "Message for your host"
+msgstr "ホスティング会社へのメッセージ"
+
+#: includes/class-admin.php:619
+msgid "Copy message"
+msgstr "メッセージをコピー"
+
+#: includes/class-admin.php:620
+msgid "Some hosts let you pick a newer PHP yourself: look for “PHP version” or “MultiPHP” in your hosting control panel and choose 8.2 or newer."
+msgstr ""
+"新しい PHP を自分で選べるホスティングもあります。コントロールパネルで「PHP バージョン」や「MultiPHP」を探し、8.2 以降を選んでください。"
+
+#: includes/class-admin.php:632
+msgid "PHP (PHP2Shell)"
+msgstr "PHP (PHP2Shell)"
+
+#: includes/class-admin.php:633
+msgid "WordPress (wp2shell)"
+msgstr "WordPress (wp2shell)"
+
+#: includes/class-admin.php:634
+msgid "Accounts"
+msgstr "アカウント"
+
+#: includes/class-admin.php:635
+#: includes/class-admin.php:636
+#: includes/class-admin.php:637
+msgid "Files and code"
+msgstr "ファイルとコード"
+
+#: includes/class-admin.php:638
+#: includes/class-admin.php:639
+#: includes/class-admin.php:640
+msgid "Plugins"
+msgstr "プラグイン"
+
+#: includes/class-admin.php:641
+msgid "WordPress core files"
+msgstr "WordPress コアファイル"
+
+#: includes/class-admin.php:642
+msgid "Database"
+msgstr "データベース"
+
+#: includes/class-admin.php:643
+msgid "Server logs"
+msgstr "サーバーログ"
+
+#: includes/class-admin.php:644
+msgid "About this scan"
+msgstr "このスキャンについて"
+
+#: includes/class-admin.php:672
+msgid "Show"
+msgstr "表示"
+
+#. translators: %d: count
+#: includes/class-admin.php:674
+#, php-format
+msgid "Needs action (%d)"
+msgstr "要対応 (%d)"
+
+#. translators: %d: count
+#: includes/class-admin.php:677
+#, php-format
+msgid "Everything (%d)"
+msgstr "すべて (%d)"
+
+#. translators: %d: count
+#: includes/class-admin.php:681
+#, php-format
+msgid "Ignored (%d)"
+msgstr "除外済み (%d)"
+
+#: includes/class-admin.php:685
+msgid "Nothing needs your attention. “Everything” lists what the scan looked at."
+msgstr "確認が必要な項目はありません。「すべて」にはスキャンで調べた内容が表示されます。"
+
+#: includes/class-admin.php:719
+msgid "Open this account"
+msgstr "このアカウントを開く"
+
+#: includes/class-admin.php:728
+msgid "Admin rights removed."
+msgstr "管理者権限を削除しました。"
+
+#: includes/class-admin.php:728
+msgid "Quarantined."
+msgstr "隔離しました。"
+
+#: includes/class-admin.php:729
+msgid "Undo"
+msgstr "元に戻す"
+
+#: includes/class-admin.php:739
+msgid "Stop ignoring"
+msgstr "除外を解除"
+
+#: includes/class-admin.php:739
+msgid "Ignore — it’s mine"
+msgstr "除外する（自分のものです）"
+
+#: includes/class-admin.php:754
+msgid "Everything a fix changed is listed here and can be undone. Quarantined files sit in a private folder, renamed so they can’t run."
+msgstr ""
+"修正によって変更された内容はすべてここに表示され、元に戻せます。隔離されたファイルは、実行できないよう名前を変更して非公開フォルダーに保管されます。"
+
+#: includes/class-admin.php:756
+msgid "This site doesn’t allow plugins to change files (DISALLOW_FILE_MODS), so only account fixes are available. Remove flagged files with your host’s file manager."
+msgstr ""
+"このサイトではプラグインによるファイルの変更が許可されていない（DISALLOW_FILE_MODS）ため、アカウントの修正のみ利用できます。検出されたファイルは、ホスティング会社のファイルマネージャーで削除してください。"
+
+#: includes/class-admin.php:759
+msgid "Nothing has been quarantined or changed. Fixes appear next to findings that have one."
+msgstr "隔離や変更はまだありません。修正が可能な検出結果には、その横に修正ボタンが表示されます。"
+
+#: includes/class-admin.php:766
+msgid "What"
+msgstr "内容"
+
+#: includes/class-admin.php:767
+msgid "When"
+msgstr "日時"
+
+#: includes/class-admin.php:768
+#: includes/class-admin.php:871
+msgid "Actions"
+msgstr "操作"
+
+#. translators: %s: login
+#: includes/class-admin.php:774
+#, php-format
+msgid "Removed admin rights from “%s”"
+msgstr "「%s」の管理者権限を削除しました"
+
+#. translators: %s: login
+#: includes/class-admin.php:774
+msgid "Quarantined"
+msgstr "隔離済み"
+
+#. translators: %s: time ago
+#: includes/class-admin.php:780
+#: includes/class-admin.php:897
+#, php-format
+msgid "%s ago"
+msgstr "%s前"
+
+#: includes/class-admin.php:782
+msgid "Give admin rights back"
+msgstr "管理者権限を戻す"
+
+#: includes/class-admin.php:782
+msgid "Restore"
+msgstr "復元"
+
+#: includes/class-admin.php:784
+msgid "Delete for good"
+msgstr "完全に削除"
+
+#: includes/class-admin.php:801
+msgid "Look after several sites? Make one of them the hub, and the others send it their result after every scan — one list of every site, on your own server."
+msgstr ""
+"複数のサイトを管理していますか？ 1 つをハブにすると、ほかのサイトはスキャンのたびに結果をハブへ送信します。すべてのサイトを 1 つの一覧で、ご自身のサーバー上で確認できます。"
+
+#: includes/class-admin.php:810
+msgid "Set up a fleet"
+msgstr "フリートを設定"
+
+#: includes/class-admin.php:810
+msgid "Change fleet settings"
+msgstr "フリート設定を変更"
+
+#: includes/class-admin.php:815
+msgid "Role of this site"
+msgstr "このサイトの役割"
+
+#: includes/class-admin.php:816
+msgid "Not part of a fleet"
+msgstr "フリートに参加しない"
+
+#: includes/class-admin.php:817
+msgid "This site is the hub"
+msgstr "このサイトをハブにする"
+
+#: includes/class-admin.php:817
+msgid "It collects results from your other sites and shows them here."
+msgstr "ほかのサイトからの結果を収集して、ここに表示します。"
+
+#: includes/class-admin.php:818
+msgid "Report to a hub"
+msgstr "ハブにレポートを送信"
+
+#: includes/class-admin.php:818
+msgid "Send this site’s results to the hub after every scan."
+msgstr "スキャンのたびに、このサイトの結果をハブに送信します。"
+
+#: includes/class-admin.php:822
+msgid "Hub site address"
+msgstr "ハブのサイトアドレス"
+
+#: includes/class-admin.php:826
+#: includes/class-admin.php:932
+msgid "Fleet key"
+msgstr "フリートキー"
+
+#: includes/class-admin.php:827
+msgid "Saved — leave blank to keep it"
+msgstr "保存済みです。変更しない場合は空欄のままにしてください"
+
+#: includes/class-admin.php:828
+msgid "Shown on the hub’s Fleet tab."
+msgstr "ハブの「フリート」タブに表示されます。"
+
+#: includes/class-admin.php:831
+msgid "Save fleet settings"
+msgstr "フリート設定を保存"
+
+#: includes/class-admin.php:851
+msgid "Ask every site to scan again? Each one starts within an hour."
+msgstr "すべてのサイトに再スキャンを依頼しますか？ 各サイトは 1 時間以内に開始します。"
+
+#: includes/class-admin.php:854
+msgid "Ask all sites to scan"
+msgstr "すべてのサイトにスキャンを依頼"
+
+#: includes/class-admin.php:856
+msgid "Download as CSV"
+msgstr "CSV でダウンロード"
+
+#: includes/class-admin.php:862
+msgid "No sites have reported yet. Connect your other sites with the key below, then scan them."
+msgstr "まだレポートを送信したサイトはありません。下のキーでほかのサイトを接続し、スキャンを実行してください。"
+
+#: includes/class-admin.php:866
+msgid "Site"
+msgstr "サイト"
+
+#: includes/class-admin.php:867
+msgid "Result"
+msgstr "結果"
+
+#: includes/class-admin.php:868
+msgid "PHP"
+msgstr "PHP"
+
+#: includes/class-admin.php:869
+msgid "WordPress"
+msgstr "WordPress"
+
+#: includes/class-admin.php:870
+msgid "Last report"
+msgstr "最終レポート"
+
+#: includes/class-admin.php:880
+msgid "Older scanner version: update it so only this site can report for this address."
+msgstr "スキャナーのバージョンが古いです。このアドレスのレポートをこのサイトだけに限定するため、更新してください。"
+
+#. translators: %d: count
+#: includes/class-admin.php:884
+#, php-format
+msgid "%d serious finding"
+msgid_plural "%d serious findings"
+msgstr[0] "重大な検出 %d 件"
+
+#: includes/class-admin.php:899
+msgid "Overdue"
+msgstr "期限超過"
+
+#: includes/class-admin.php:902
+msgid "Scan requested"
+msgstr "スキャン依頼済み"
+
+#: includes/class-admin.php:912
+msgid "Remove this site from the list? It reappears if it reports again."
+msgstr "このサイトを一覧から削除しますか？ 再びレポートを送信すると、また表示されます。"
+
+#: includes/class-admin.php:916
+msgid "Remove"
+msgstr "削除"
+
+#: includes/class-admin.php:928
+msgid "Connect your other sites"
+msgstr "ほかのサイトを接続"
+
+#: includes/class-admin.php:929
+msgid "On each site: install this plugin, open its Fleet tab, choose “Report to a hub”, and paste this address and key."
+msgstr ""
+"各サイトで、このプラグインをインストールし、「フリート」タブを開いて「ハブにレポートを送信」を選び、このアドレスとキーを貼り付けてください。"
+
+#: includes/class-admin.php:930
+msgid "Hub address"
+msgstr "ハブのアドレス"
+
+#: includes/class-admin.php:931
+#: includes/class-admin.php:933
+msgid "Copy"
+msgstr "コピー"
+
+#: includes/class-admin.php:934
+msgid "With WP-CLI, one command per site does it:"
+msgstr "WP-CLI なら、サイトごとにコマンド 1 つで設定できます："
+
+#: includes/class-admin.php:936
+msgid "Copy command"
+msgstr "コマンドをコピー"
+
+#: includes/class-admin.php:937
+msgid "Keep the key private: anyone with it can add a site to this list (they can’t read anything, or report for a site that has already registered). If it leaks, make a new one — then give the new key to every site."
+msgstr ""
+"キーは非公開にしてください。キーがあれば誰でもこの一覧にサイトを追加できます（ただし、情報を読み取ったり、登録済みのサイトになりすましてレポートを送ったりはできません）。漏えいした場合は新しいキーを作成し、すべてのサイトに新しいキーを設定してください。"
+
+#: includes/class-admin.php:938
+msgid "Make a new fleet key? Every member site will need the new key before it can report again."
+msgstr "新しいフリートキーを作成しますか？ すべてのメンバーサイトに新しいキーを設定するまで、レポートを送信できなくなります。"
+
+#: includes/class-admin.php:941
+msgid "Make a new key"
+msgstr "新しいキーを作成"
+
+#: includes/class-admin.php:943
+msgid "Empty the whole list? Sites reappear with their next report."
+msgstr "一覧をすべて空にしますか？ サイトは次回のレポート送信時に再び表示されます。"
+
+#: includes/class-admin.php:946
+msgid "Empty the list"
+msgstr "一覧を空にする"
+
+#: includes/class-admin.php:949
+msgid "This hub isn’t on HTTPS. Reports are signed, so they can’t be forged, but anyone on the network path could read them. Use HTTPS if you can."
+msgstr ""
+"このハブは HTTPS ではありません。レポートには署名があるため偽造はできませんが、通信経路上の第三者に内容を読まれる可能性があります。可能であれば HTTPS をご利用ください。"
+
+#: includes/class-admin.php:959
+msgid "Alerts"
+msgstr "アラート"
+
+#: includes/class-admin.php:960
+msgid "Get one message when sites need a look: a site gets worse, a new site joins in trouble, or a site stops reporting. Several sites at once arrive as a single digest."
+msgstr ""
+"確認が必要なサイトがあるとき（サイトの状態の悪化、問題のある新規サイトの参加、サイトからのレポート停止）に、1 通のメッセージでお知らせします。複数のサイトが同時に該当する場合は、まとめて 1 通で届きます。"
+
+#: includes/class-admin.php:965
+msgid "Email me"
+msgstr "メールで通知"
+
+#: includes/class-admin.php:966
+#: includes/class-admin.php:1051
+msgid "Alert email address"
+msgstr "アラート用メールアドレス"
+
+#: includes/class-admin.php:969
+msgid "Slack or Discord webhook"
+msgstr "Slack または Discord の Webhook"
+
+#: includes/class-admin.php:969
+msgid "(optional)"
+msgstr "（任意）"
+
+#: includes/class-admin.php:971
+msgid "In Slack: Apps → Incoming Webhooks. In Discord: channel settings → Integrations → Webhooks."
+msgstr ""
+"Slack の場合：Apps → Incoming Webhooks。Discord の場合：チャンネル設定 → 連携サービス → ウェブフック。"
+
+#: includes/class-admin.php:974
+msgid "Also tell me when a site hasn’t reported for"
+msgstr "次の期間レポートがないサイトも通知する："
+
+#: includes/class-admin.php:975
+msgid "Days"
+msgstr "日数"
+
+#: includes/class-admin.php:975
+msgid "days"
+msgstr "日"
+
+#: includes/class-admin.php:978
+msgid "Save alerts"
+msgstr "アラートを保存"
+
+#: includes/class-admin.php:979
+msgid "Save and send a test"
+msgstr "保存してテストを送信"
+
+#. translators: %s: hub URL
+#: includes/class-admin.php:993
+#, php-format
+msgid "This site reports to %s after every scan."
+msgstr "このサイトはスキャンのたびに %s へレポートを送信します。"
+
+#. translators: %s: time ago
+#: includes/class-admin.php:1001
+#, php-format
+msgid "Last report delivered %s ago."
+msgstr "最後のレポートは %s 前に送信されました。"
+
+#. translators: 1: time ago, 2: error
+#: includes/class-admin.php:1002
+#, php-format
+msgid "The last report %1$s ago didn’t arrive: %2$s"
+msgstr "%1$s前のレポートは届きませんでした：%2$s"
+
+#: includes/class-admin.php:1010
+msgid "Send the latest result now"
+msgstr "最新の結果を今すぐ送信"
+
+#: includes/class-admin.php:1025
+msgid "Off"
+msgstr "オフ"
+
+#: includes/class-admin.php:1026
+msgid "Daily"
+msgstr "毎日"
+
+#: includes/class-admin.php:1027
+msgid "Weekly"
+msgstr "毎週"
+
+#: includes/class-admin.php:1035
+msgid "Automatic scans"
+msgstr "自動スキャン"
+
+#. translators: %s: time
+#: includes/class-admin.php:1043
+#, php-format
+msgid "Next scan in %s."
+msgstr "次のスキャンまで %s。"
+
+#: includes/class-admin.php:1048
+msgid "Email alerts"
+msgstr "メールアラート"
+
+#: includes/class-admin.php:1050
+msgid "Email me when an automatic scan finds something new and serious"
+msgstr "自動スキャンで新たに重大な問題が見つかったときにメールで通知する"
+
+#: includes/class-admin.php:1055
+msgid "Core and plugin files"
+msgstr "コアファイルとプラグインファイル"
+
+#: includes/class-admin.php:1056
+msgid "Compare WordPress’s own files, and plugins from wordpress.org, with the official copies"
+msgstr "WordPress 本体のファイルと wordpress.org のプラグインを、公式のコピーと比較する"
+
+#: includes/class-admin.php:1059
+msgid "PHP error log"
+msgstr "PHP エラーログ"
+
+#: includes/class-admin.php:1061
+msgid "found automatically"
+msgstr "自動検出"
+
+#: includes/class-admin.php:1062
+msgid "Where PHP2Shell attempts show up. Leave empty to use the log PHP reports, plus WordPress’s debug.log."
+msgstr ""
+"PHP2Shell の試行が記録される場所です。空欄の場合は、PHP が報告するログと WordPress の debug.log を使用します。"
+
+#: includes/class-admin.php:1066
+msgid "Web server access log"
+msgstr "Web サーバーのアクセスログ"
+
+#: includes/class-admin.php:1069
+msgid "Optional. If PHP can read it, scans also look for attack traffic. .gz files work."
+msgstr "任意。PHP から読み取れる場合、スキャンで攻撃トラフィックも調べます。.gz ファイルにも対応しています。"
+
+#: includes/class-admin.php:1073
+msgid "This website’s PHP"
+msgstr "このウェブサイトの PHP"
+
+#. translators: 1: PHP version, 2: server type, 3: operating system
+#: includes/class-admin.php:1079
+#, php-format
+msgid "PHP %1$s on %2$s (%3$s)"
+msgstr "PHP %1$s（%2$s、%3$s）"
+
+#: includes/class-admin.php:1089
+msgid "Save settings"
+msgstr "設定を保存"
+
+#: includes/class-admin.php:1113
+msgid "Critical"
+msgstr "緊急"
+
+#: includes/class-admin.php:1114
+msgid "High"
+msgstr "高"
+
+#: includes/class-admin.php:1115
+msgid "Medium"
+msgstr "中"
+
+#: includes/class-admin.php:1116
+msgid "Low"
+msgstr "低"
+
+#: includes/class-admin.php:1117
+msgid "Info"
+msgstr "情報"
+
+#: includes/class-admin.php:1137
+msgid "Vulnerable — update PHP and WordPress"
+msgstr "脆弱 — PHP と WordPress を更新してください"
+
+#: includes/class-admin.php:1140
+msgid "Vulnerable — PHP needs updating"
+msgstr "脆弱 — PHP の更新が必要です"
+
+#: includes/class-admin.php:1143
+msgid "Vulnerable — update WordPress"
+msgstr "脆弱 — WordPress を更新してください"
+
+#: includes/class-admin.php:1145
+msgid "Vulnerable"
+msgstr "脆弱"
+
+#: includes/class-admin.php:1148
+msgid "Compromised"
+msgstr "侵害あり"
+
+#: includes/class-admin.php:1150
+msgid "Needs review"
+msgstr "要確認"
+
+#: includes/class-admin.php:1151
+#: includes/class-site-health.php:30
+msgid "No signs of PHP2Shell or wp2shell"
+msgstr "PHP2Shell・wp2shell の形跡なし"
+
+#: includes/class-admin.php:1159
+msgid "No signs of a break-in, but this server’s PHP can be attacked through PHP2Shell. Ask your host to update it — there’s a message ready to send on the scanner page."
+msgstr ""
+"侵入の形跡はありませんが、このサーバーの PHP は PHP2Shell による攻撃を受ける可能性があります。ホスティング会社に更新を依頼してください。スキャナーのページに送信用のメッセージを用意しています。"
+
+#: includes/class-admin.php:1160
+msgid "No signs of a break-in, but this WordPress version can be attacked through wp2shell. Update it now."
+msgstr ""
+"侵入の形跡はありませんが、この WordPress のバージョンは wp2shell による攻撃を受ける可能性があります。今すぐ更新してください。"
+
+#: includes/class-admin.php:1163
+msgid "Strong evidence of an attack. Open the scanner for step-by-step help."
+msgstr "攻撃を受けた強い証拠があります。スキャナーを開いて、手順に沿って対応してください。"
+
+#: includes/class-admin.php:1164
+msgid "Something here needs a closer look today."
+msgstr "今日中に詳しい確認が必要な項目があります。"
+
+#: includes/class-admin.php:1165
+msgid "A few things to confirm, nothing alarming on its own."
+msgstr "確認が必要な項目がいくつかありますが、単独では深刻ではありません。"
+
+#: includes/class-admin.php:1166
+msgid "No known indicators found. Keep PHP and WordPress updated."
+msgstr "既知の侵害の兆候は見つかりませんでした。PHP と WordPress を最新の状態に保ってください。"
+
+#. translators: %s: verdict
+#: includes/class-admin.php:1201
+#, php-format
+msgid "JAT Shell Scanner: %s"
+msgstr "JAT Shell Scanner：%s"
+
+#: includes/class-admin.php:1203
+msgid "See what to do"
+msgstr "対応を確認"
+
+#: includes/class-admin.php:1357
+#: includes/class-fleet.php:237
+msgid "Run a scan first."
+msgstr "先にスキャンを実行してください。"
+
+#: includes/class-cron.php:42
+msgid "Once Weekly"
+msgstr "週 1 回"
+
+#. translators: 1: verdict, 2: site name
+#: includes/class-cron.php:149
+#, php-format
+msgid "[%2$s] JAT Shell Scanner: %1$s"
+msgstr "[%2$s] JAT Shell Scanner：%1$s"
+
+#. translators: %s: site URL
+#: includes/class-cron.php:152
+#, php-format
+msgid "A scheduled scan of %s found new problems:"
+msgstr "%s の定期スキャンで新たな問題が見つかりました："
+
+#. translators: %d: count
+#: includes/class-cron.php:161
+#, php-format
+msgid "...and %d more."
+msgstr "…ほか %d 件。"
+
+#: includes/class-cron.php:164
+msgid "See the full report:"
+msgstr "詳細なレポートはこちら："
+
+#: includes/class-cron.php:166
+msgid "You get this email because automatic scans and alerts are on. Change that on the scanner page."
+msgstr "自動スキャンとアラートが有効なため、このメールが届いています。変更はスキャナーのページで行えます。"
+
+#: includes/class-fixes.php:61
+msgid "Remove admin rights"
+msgstr "管理者権限を削除"
+
+#: includes/class-fixes.php:63
+msgid "Turn this account into a Subscriber? It will lose all admin powers. You can undo this."
+msgstr "このアカウントを購読者に変更しますか？ すべての管理者権限が失われます。元に戻せます。"
+
+#: includes/class-fixes.php:82
+msgid "Quarantine plugin"
+msgstr "プラグインを隔離"
+
+#: includes/class-fixes.php:84
+msgid "Deactivate this plugin and move it into quarantine, where it can’t run? You can restore it later."
+msgstr "このプラグインを無効化し、実行できない隔離フォルダーに移動しますか？ あとで復元できます。"
+
+#: includes/class-fixes.php:101
+msgid "Move this into quarantine, where it can’t run? You can restore it later."
+msgstr "実行できない隔離フォルダーに移動しますか？ あとで復元できます。"
+
+#: includes/class-fixes.php:334
+msgid "That finding isn’t in the latest report. Scan again and retry."
+msgstr "この検出結果は最新のレポートにありません。再スキャンしてから、もう一度お試しください。"
+
+#: includes/class-fixes.php:337
+msgid "This has already been fixed."
+msgstr "これはすでに修正済みです。"
+
+#: includes/class-fixes.php:341
+msgid "There’s no automatic fix for this finding."
+msgstr "この検出結果には自動修正がありません。"
+
+#: includes/class-fixes.php:363
+msgid "This file has changed since the scan. Scan again, then retry."
+msgstr "このファイルはスキャン後に変更されています。再スキャンしてから、もう一度お試しください。"
+
+#: includes/class-fixes.php:389
+msgid "Fix not found."
+msgstr "修正が見つかりません。"
+
+#: includes/class-fixes.php:409
+msgid "Quarantined item not found."
+msgstr "隔離された項目が見つかりません。"
+
+#: includes/class-fixes.php:413
+msgid "Refusing to delete something outside the quarantine folder."
+msgstr "隔離フォルダー外のものは削除できません。"
+
+#: includes/class-fixes.php:434
+msgid "That location can’t be quarantined safely."
+msgstr "その場所は安全に隔離できません。"
+
+#: includes/class-fixes.php:438
+msgid "Couldn’t create the quarantine folder in the uploads folder. Ask your host to make uploads writable, or remove the file by hand."
+msgstr ""
+"uploads フォルダー内に隔離フォルダーを作成できませんでした。ホスティング会社に uploads を書き込み可能にするよう依頼するか、ファイルを手動で削除してください。"
+
+#: includes/class-fixes.php:455
+msgid "PHP isn’t allowed to move this file (file permissions). Remove it with your host’s file manager instead."
+msgstr ""
+"PHP にこのファイルを移動する権限がありません（ファイルのパーミッション）。代わりに、ホスティング会社のファイルマネージャーで削除してください。"
+
+#: includes/class-fixes.php:511
+msgid "The quarantined copy is missing."
+msgstr "隔離されたコピーが見つかりません。"
+
+#: includes/class-fixes.php:514
+msgid "Something already exists at the original location, so it wasn’t overwritten."
+msgstr "元の場所にすでに何かが存在するため、上書きしませんでした。"
+
+#: includes/class-fixes.php:524
+msgid "The original folder has been replaced by a link since this was quarantined, so it wasn’t restored. Restore it by hand if you’re sure."
+msgstr "隔離後に元のフォルダーがリンクに置き換えられたため、復元しませんでした。問題がないと確信できる場合は、手動で復元してください。"
+
+#: includes/class-fixes.php:527
+msgid "The original folder no longer exists and couldn’t be recreated."
+msgstr "元のフォルダーが存在せず、再作成もできませんでした。"
+
+#: includes/class-fixes.php:533
+msgid "Couldn’t move it back (file permissions)."
+msgstr "元に戻せませんでした（ファイルのパーミッション）。"
+
+#: includes/class-fixes.php:553
+#: includes/class-fixes.php:597
+msgid "That account no longer exists."
+msgstr "そのアカウントはもう存在しません。"
+
+#: includes/class-fixes.php:556
+msgid "You can’t remove your own admin rights here."
+msgstr "自分自身の管理者権限はここでは削除できません。"
+
+#: includes/class-fixes.php:559
+msgid "This is the only administrator left, so its admin rights weren’t removed. Create your own administrator account first."
+msgstr "最後の管理者であるため、管理者権限は削除されませんでした。先に別の管理者アカウントを作成してください。"
+
+#: includes/class-fixes.php:562
+msgid "This is the only network administrator left, so its rights weren’t removed."
+msgstr "最後のネットワーク管理者であるため、権限は削除されませんでした。"
+
+#: includes/class-fleet.php:106
+msgid "Unknown fleet mode."
+msgstr "不明なフリートモードです。"
+
+#: includes/class-fleet.php:120
+msgid "Enter the hub site’s address, e.g. https://hub.example.com"
+msgstr "ハブサイトのアドレスを入力してください（例：https://hub.example.com）"
+
+#: includes/class-fleet.php:123
+msgid "Paste the fleet key shown on the hub site (it’s 48 characters long)."
+msgstr "ハブサイトに表示されているフリートキー（48 文字）を貼り付けてください。"
+
+#: includes/class-fleet.php:147
+msgid "That email address doesn’t look right."
+msgstr "メールアドレスの形式が正しくありません。"
+
+#: includes/class-fleet.php:150
+msgid "The webhook address must start with https:// — copy it from Slack or Discord."
+msgstr "Webhook のアドレスは https:// で始まる必要があります。Slack または Discord からコピーしてください。"
+
+#: includes/class-fleet.php:234
+msgid "This site isn’t set up to report to a hub."
+msgstr "このサイトはハブへのレポート送信が設定されていません。"
+
+#. translators: 1: HTTP code, 2: detail
+#: includes/class-fleet.php:269
+#, php-format
+msgid "The hub didn’t accept the report (HTTP %1$s): %2$s"
+msgstr "ハブがレポートを受け付けませんでした（HTTP %1$s）：%2$s"
+
+#. translators: 1: site, 2: new result, 3: old result
+#: includes/class-fleet.php:656
+#, php-format
+msgid "%1$s is now “%2$s” (was “%3$s”)."
+msgstr "%1$s は「%3$s」から「%2$s」になりました。"
+
+#. translators: 1: site, 2: result
+#: includes/class-fleet.php:660
+#, php-format
+msgid "%1$s joined the fleet: “%2$s”."
+msgstr "%1$s がフリートに参加しました：「%2$s」。"
+
+#. translators: 1: site, 2: result
+#: includes/class-fleet.php:664
+#, php-format
+msgid "%1$s has new serious findings (“%2$s”)."
+msgstr "%1$s に新たな重大な検出があります（「%2$s」）。"
+
+#. translators: 1: site, 2: time ago
+#: includes/class-fleet.php:668
+#, php-format
+msgid "%1$s hasn’t reported for %2$s. Its scans may have stopped — or someone switched the scanner off."
+msgstr "%1$s は %2$s の間レポートを送信していません。スキャンが停止したか、誰かがスキャナーをオフにした可能性があります。"
+
+#. translators: 1: site, 2: result
+#: includes/class-fleet.php:672
+#, php-format
+msgid "%1$s is reporting again: “%2$s”."
+msgstr "%1$s のレポート送信が再開されました：「%2$s」。"
+
+#: includes/class-fleet.php:675
+msgid "This is a test alert from your JAT Shell Scanner fleet hub. Alerts work."
+msgstr "JAT Shell Scanner のフリートハブからのテストアラートです。アラートは正常に動作しています。"
+
+#. translators: %d: number of sites
+#: includes/class-fleet.php:710
+msgid "PHP2Shell fleet: test alert"
+msgstr "PHP2Shell フリート：テストアラート"
+
+#. translators: %d: number of sites
+#: includes/class-fleet.php:710
+#, php-format
+msgid "PHP2Shell fleet: %d site needs a look"
+msgid_plural "PHP2Shell fleet: %d sites need a look"
+msgstr[0] "PHP2Shell フリート：確認が必要なサイト %d 件"
+
+#: includes/class-fleet.php:718
+msgid "Fleet dashboard:"
+msgstr "フリートダッシュボード："
+
+#: includes/class-fleet.php:718
+msgid "You get this because fleet alerts are on. Change that on the hub’s Fleet tab."
+msgstr "フリートアラートが有効なため、このメッセージが届いています。変更はハブの「フリート」タブで行えます。"
+
+#: includes/class-fleet.php:755
+msgid "Turn on email alerts or add a webhook first."
+msgstr "先にメールアラートを有効にするか、Webhook を追加してください。"
+
+#: includes/class-fleet.php:760
+msgid "The test alert couldn’t be sent. Check the email address or webhook, and that this site can send email."
+msgstr "テストアラートを送信できませんでした。メールアドレスまたは Webhook と、このサイトからメールを送信できることを確認してください。"
+
+#: includes/class-site-health.php:20
+msgid "PHP2Shell and wp2shell scan"
+msgstr "PHP2Shell・wp2shell スキャン"
+
+#: includes/class-site-health.php:28
+msgid "Open JAT Shell Scanner"
+msgstr "JAT Shell Scanner を開く"
+
+#: includes/class-site-health.php:32
+msgid "Security"
+msgstr "セキュリティ"
+
+#: includes/class-site-health.php:33
+msgid "The last scan found no known indicators of PHP2Shell (CVE-2026-109618 / CVE-2026-109619) or wp2shell (CVE-2026-63030 / CVE-2026-60137)."
+msgstr ""
+"前回のスキャンでは、PHP2Shell（CVE-2026-109618 / CVE-2026-109619）および wp2shell（CVE-2026-63030 / CVE-2026-60137）の既知の兆候は見つかりませんでした。"
+
+#: includes/class-site-health.php:39
+msgid "This site hasn’t been scanned for PHP2Shell or wp2shell"
+msgstr "このサイトは PHP2Shell・wp2shell のスキャンが未実施です"
+
+#: includes/class-site-health.php:41
+msgid "Run a scan to check whether this site is exposed to, or was broken into through, PHP2Shell or wp2shell."
+msgstr ""
+"スキャンを実行して、このサイトが PHP2Shell や wp2shell の影響を受けるか、またはそれらを通じて侵入されていないかを確認してください。"
+
+#: includes/class-site-health.php:48
+msgid "The PHP2Shell scan found signs of compromise"
+msgstr "PHP2Shell スキャンで侵害の兆候が見つかりました"
+
+#: includes/class-site-health.php:49
+msgid "The PHP2Shell scan found something suspicious"
+msgstr "PHP2Shell スキャンで不審な点が見つかりました"
+
+#: includes/class-site-health.php:57
+msgid "The PHP2Shell scan has items to review"
+msgstr "PHP2Shell スキャンに確認が必要な項目があります"
+
+#: includes/class-site-health.php:66
+msgid "The last PHP2Shell scan is out of date"
+msgstr "前回の PHP2Shell スキャンから時間が経っています"
+
+#: includes/class-site-health.php:68
+msgid "The last scan was clean but is old. Scan again to be sure."
+msgstr "前回のスキャンは問題ありませんでしたが、古くなっています。念のため再スキャンしてください。"
+
+#. translators: %s: site address
+#: includes/class-summary.php:42
+#, php-format
+msgid "Security scan summary for %s"
+msgstr "%s のセキュリティスキャン要約"
+
+#: includes/class-summary.php:46
+msgid "Result:"
+msgstr "結果："
+
+#. translators: %d: number of findings
+#: includes/class-summary.php:75
+#, php-format
+msgid "What needs attention (%d item):"
+msgid_plural "What needs attention (%d items):"
+msgstr[0] "対応が必要な項目（%d 件）："
+
+#: includes/class-summary.php:83
+msgid "Where:"
+msgstr "場所："
+
+#: includes/class-summary.php:87
+msgid "What to do:"
+msgstr "対応："
+
+#: includes/class-summary.php:92
+msgid "Status: the site owner has already removed this account’s admin rights."
+msgstr "状況：サイト所有者がこのアカウントの管理者権限をすでに削除しています。"
+
+#: includes/class-summary.php:93
+msgid "Status: the site owner has already moved this to quarantine (it can’t run there)."
+msgstr "状況：サイト所有者がこれをすでに隔離しました（隔離中は実行されません）。"
+
+#: includes/class-summary.php:97
+msgid "Nothing critical or high was found."
+msgstr "重要度が「緊急」または「高」の項目は見つかりませんでした。"
+
+#. translators: %d: number of findings
+#: includes/class-summary.php:102
+#, php-format
+msgid "There is also %d medium-level item, which the site owner is reviewing."
+msgid_plural "There are also %d medium-level items, which the site owner is reviewing."
+msgstr[0] "中程度の項目も %d 件あり、サイト所有者が確認中です。"
+
+#. translators: %s: operating-system package version
+#: includes/class-summary.php:109
+#, php-format
+msgid "(package %s)"
+msgstr "（パッケージ %s）"
+
+#: includes/class-summary.php:116
+msgid "Details"
+msgstr "詳細"
+
+#: includes/class-summary.php:117
+msgid "Site:"
+msgstr "サイト："
+
+#: includes/class-summary.php:118
+msgid "WordPress:"
+msgstr "WordPress："
+
+#: includes/class-summary.php:119
+msgid "PHP:"
+msgstr "PHP："
+
+#: includes/class-summary.php:120
+msgid "Scanned:"
+msgstr "スキャン日時："
+
+#: includes/class-summary.php:121
+msgid "Checked for:"
+msgstr "確認対象："
+
+#. translators: 1: plugin version, 2: plugin page address
+#: includes/class-summary.php:124
+#, php-format
+msgid "Scanner: JAT Shell Scanner %1$s (%2$s)"
+msgstr "スキャナー：JAT Shell Scanner %1$s（%2$s）"
+
+#: includes/class-summary.php:129
+msgid "This summary leaves out file contents, passwords and personal data (account names, email and IP addresses). The full details are in the scanner on the site."
+msgstr ""
+"この要約には、ファイルの内容、パスワード、個人情報（アカウント名、メールアドレス、IP アドレス）は含まれません。詳細はサイト上のスキャナーで確認できます。"
+
+#: includes/class-summary.php:167
+msgid "(in the site folder)"
+msgstr "（サイトフォルダー内）"
+
+#. translators: %s: fixed PHP version
+#: includes/class-summary.php:179
+#, php-format
+msgid "Update PHP to %s or later (or install your patched package), then fully restart PHP. Temporary php.ini protections only partly help."
+msgstr ""
+"PHP を %s 以降に更新し（または修正済みパッケージをインストールし）、PHP を完全に再起動してください。php.ini の一時的な保護策は部分的な効果にとどまります。"
+
+#: includes/class-updater.php:121
+msgid "Checks whether a site is exposed to, or was broken into through, PHP2Shell (CVE-2026-109618 / CVE-2026-109619) and wp2shell (CVE-2026-63030 / CVE-2026-60137). Read-only."
+msgstr ""
+"サイトが PHP2Shell（CVE-2026-109618 / CVE-2026-109619）や wp2shell（CVE-2026-63030 / CVE-2026-60137）の影響を受けるか、またはそれらを通じて侵入されていないかを確認します。読み取り専用です。"
+
+#: includes/class-updater.php:143
+msgid "Could not prepare the update folder."
+msgstr "更新用フォルダーを準備できませんでした。"
