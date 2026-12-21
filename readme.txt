@@ -2,7 +2,7 @@
 Contributors: cptnope, jeanberrios
 Tags: security, malware, scanner, webshell, vulnerability
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
 Stable tag: 1.8.2
 License: MIT
@@ -108,6 +108,8 @@ Use the [support forum](https://wordpress.org/support/plugin/jat-shell-scanner/)
 
 = 1.8.2 =
 * Fleet hubs refuse a report or check-in that has already been received. Reports were already signed and only accepted for 10 minutes; now a copy captured in that time can't be sent again either. Suggested in Jean Berrios's security review.
+* Fewer false alarms: text that only describes a shell or eval call inside a quoted string, such as the test files in WP All Import's latest release, is listed as a Medium note instead of Critical. If anything in the file could run that text (eval, assert, a callback, or writing a file), it is still reported as Critical.
+* Tested up to WordPress 7.2.
 
 = 1.8.1 =
 * JAT Site Shield's own two-factor key file (wp-content/jatss-key.php) is no longer reported as a High finding. It is recognised by its exact contents and listed under Everything as expected; a file with that name and any other code in it is still reported.
