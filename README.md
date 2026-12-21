@@ -14,7 +14,7 @@
 
 ### [Install from WordPress.org](https://wordpress.org/plugins/jat-shell-scanner/) · [⬇️ Download the zip](https://github.com/CptNope/JAT-Shell-Scanner/releases/latest/download/jat-shell-scanner.zip)
 
-**Current version: 1.8.1** (November 29, 2026) · [What's new](#whats-new) · [Full changelog](CHANGELOG.md) · [Wiki](https://github.com/CptNope/JAT-Shell-Scanner/wiki)
+**Current version: 1.8.2** (December 20, 2026) · [What's new](#whats-new) · [Full changelog](CHANGELOG.md) · [Wiki](https://github.com/CptNope/JAT-Shell-Scanner/wiki)
 
 Free · scans only read · optional one-click fixes you can undo · self-hosted fleet dashboard · no account · nothing sent to us
 
@@ -33,6 +33,7 @@ By [Jeremy Anderson](https://jeremyanderson.tech/) · [Plugin page and docs](htt
 
 | Version | Highlights |
 |---|---|
+| **1.8.2** | **Fleet hubs refuse replayed reports.** A signed report or check-in that was already received is refused if someone sends a copy again. Suggested in Jean Berrios's security review |
 | **1.8.1** | **JAT Site Shield's key file isn't flagged any more.** Its two-factor key file in wp-content is recognised by its exact contents and listed as expected; a file with that name and any other code is still reported. |
 | **1.8.0** | **A summary to send your host.** **Copy summary** (next to **Download report**) gives a plain-language summary of the whole scan that you can paste into a support ticket as it is: the result in one sentence, each Critical and High finding with where it is and what to do, plus your site, PHP and WordPress versions, scan date and the CVE numbers. No file contents, passwords or personal data. Also `wp jat-shell scan --format=host`. And when your host has turned on every temporary protection but PHP is still unpatched, the result now says so plainly, so nobody mistakes the protections for the fix. Both suggested on Bluesky |
 | **1.7.1** | **Spanish translation** of the whole interface, by Jean Berrios ([@jeanberrios](https://profiles.wordpress.org/jeanberrios/)) |
