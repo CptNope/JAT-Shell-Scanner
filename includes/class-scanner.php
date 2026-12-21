@@ -448,10 +448,84 @@ class WP2SS_Scanner {
 	 */
 	public static function match_code( $code ) {
 		$hit = self::match_code_raw( $code, $code );
+		if ( ! $hit ) {
+			return null;
+		}
 		// Comments never run: a match only inside one ("fields that require $_POST data") doesn't count,
 		// except for signatures that look for markers attackers put in comments. Checked only when
 		// something matched, so ordinary files cost nothing extra.
-		return $hit ? self::match_code_raw( self::strip_comments( $code ), $code ) : null;
+		$stripped = self::strip_comments( $code );
+		$hit      = self::match_code_raw( $stripped, $code );
+		return $hit ? self::text_only( $hit, $stripped ) : null;
+	}
+
+	/**
+	 * A "calls" signature (eval or a shell function fed from a web request) that matches only
+	 * inside a quoted string, such as a test's expected error message ("formula
+	 * system($_GET[x])"), describes the call rather than making it. Such a hit is lowered to
+	 * medium, unless the file also has something that could run a string (eval, assert,
+	 * create_function, a callback call, or writing a file), so a payload kept in a string
+	 * and run later is still reported in full.
+	 *
+	 * @param array  $hit      [ severity, description, advice ].
+	 * @param string $stripped Source without comments.
+	 * @return array
+	 */
+	private static function text_only( $hit, $stripped ) {
+		if ( self::sev_rank( $hit[0] ) < 4 || ! function_exists( 'token_get_all' ) ) {
+			return $hit;
+		}
+		$sig  = self::signatures();
+		$mine = null;
+		foreach ( $sig['code'] as $s ) {
+			if ( $s[2] === $hit[1] && isset( $s[3] ) && 'calls' === $s[3] ) {
+				$mine = $s;
+				break;
+			}
+		}
+		if ( ! $mine ) {
+			return $hit;
+		}
+		$code = self::blank_strings( $stripped );
+		if ( preg_match( $mine[1], $code ) ) {
+			return $hit; // The call is real code.
+		}
+		// Anything else serious outside strings keeps its own severity.
+		$other = self::match_code_raw( $code, $code );
+		if ( $other && self::sev_rank( $other[0] ) >= 4 ) {
+			return $other;
+		}
+		if ( preg_match( '/(?<![\w>:$])(eval|assert|create_function|call_user_func(?:_array)?|file_put_contents|fwrite|fputs)\s*\(/i', $code ) ) {
+			return $hit;
+		}
+		return array(
+			'medium',
+			$hit[1] . ' (only as text inside a string)',
+			'The words appear inside quoted text, such as a test or an error message, and nothing in the file runs text as code. Usually harmless: check what the file is for.',
+		);
+	}
+
+	/**
+	 * The source with the contents of every quoted string replaced by spaces (variables
+	 * inside double-quoted strings are kept, since PHP reads them as code).
+	 *
+	 * @param string $code Source.
+	 * @return string
+	 */
+	private static function blank_strings( $code ) {
+		$out = '';
+		foreach ( @token_get_all( (string) $code ) as $t ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			if ( ! is_array( $t ) ) {
+				$out .= $t;
+			} elseif ( T_CONSTANT_ENCAPSED_STRING === $t[0] && strlen( $t[1] ) >= 2 ) {
+				$out .= $t[1][0] . str_repeat( ' ', strlen( $t[1] ) - 2 ) . substr( $t[1], -1 );
+			} elseif ( T_ENCAPSED_AND_WHITESPACE === $t[0] ) {
+				$out .= str_repeat( ' ', strlen( $t[1] ) );
+			} else {
+				$out .= $t[1];
+			}
+		}
+		return $out;
 	}
 
 	/**

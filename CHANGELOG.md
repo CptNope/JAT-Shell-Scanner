@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.8.2] — 2026-12-20
+
+From Jean Berrios's security review of December 9, 2026, which found nothing that needed fixing in Shell Scanner and suggested this as an extra.
+
+### Changed
+- **Fleet replay protection.** A hub already checked each report's HMAC-SHA256 signatures (fleet key and the site's pinned key) and refused timestamps more than 10 minutes old, but a captured report or check-in could be re-sent within those 10 minutes. The hub now remembers each accepted request (a hash of the site, timestamp and signature) in a site transient for `MAX_SKEW + MAX_AHEAD` seconds and answers a second copy with HTTP 409 *"This report was already received."* The check runs only after both signatures pass, so unsigned requests can't fill the store. Members sign every send afresh, so they never hit it. Uninstall removes the stored entries.
+
+### Fixed
+- **False alarm on text inside strings.** WP All Import's latest release ships telemetry tests (`vendor/soflyy/wpai-telemetry/tests/`) whose expected error messages contain `system($_GET[x])`, and the scan reported them as Critical *"Runs shell commands taken from a web request"*. The two "calls" signatures (eval and shell functions fed from a web request) now check whether the match survives with every quoted string blanked out (`WP2SS_Scanner::blank_strings()`; variables interpolated into double-quoted strings are kept as code). A match that exists only as text is lowered to a Medium note, *"… (only as text inside a string)"*, unless the file has a way to run text: `eval`, `assert`, `create_function`, `call_user_func(_array)`, `file_put_contents`, `fwrite` or `fputs`. Any other High or Critical signature outside strings still wins. Tests: `tests/string-literals.php` (ten cases, including payloads kept in a string and then eval-ed, written to a file or passed to a callback), run in CI.
+
+### Changed
+- Tested up to WordPress 7.2 (the CI matrix already runs WordPress latest).
+
 ## [1.8.1] — 2026-11-29
 
 ### Fixed

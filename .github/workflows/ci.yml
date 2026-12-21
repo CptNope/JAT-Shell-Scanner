@@ -32,6 +32,8 @@ jobs:
         run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
       - name: Recognise JAT Site Shield's key file, reject look-alikes
         run: php tests/site-shield-key.php
+      - name: Shell or eval text inside strings is not a critical finding
+        run: php tests/string-literals.php
 
   docs:
     name: README diagrams parse

@@ -26,6 +26,7 @@ class WP2SS_Fleet {
 	const MAX_SITES   = 500;
 	const MAX_SKEW    = 600;                  // Seconds a report may be old (slow clocks, queues).
 	const MAX_AHEAD   = 60;                   // Seconds a report may be "from the future".
+	const SEEN_PREFIX = 'wp2ss_fseen_';       // Hub: signatures already accepted, kept while their timestamp is still valid.
 	const MAX_BODY    = 32768;
 	const ROUTE_NS    = 'wp2ss/v1';
 	const ROUTE       = '/fleet/report';
@@ -448,6 +449,14 @@ class WP2SS_Fleet {
 		} else {
 			return new WP_Error( 'wp2ss_identity', 'This site hasn’t registered with the hub yet. Send a report first.', array( 'status' => 403 ) );
 		}
+		// A captured request could otherwise be sent again while its timestamp is still
+		// accepted. Each accepted signature is remembered until then and refused a second time.
+		// Checked only after the signatures pass, so strangers can't fill the store.
+		$seen = self::SEEN_PREFIX . substr( hash( 'sha256', $key . '|' . $ts . '|' . $sig ), 0, 32 );
+		if ( false !== get_site_transient( $seen ) ) {
+			return new WP_Error( 'wp2ss_replay', 'This report was already received.', array( 'status' => 409 ) );
+		}
+		set_site_transient( $seen, 1, self::MAX_SKEW + self::MAX_AHEAD );
 		unset( $data['enroll'] );
 		return array( $data, $ts, $legacy, ! isset( self::pins()[ $key ] ) ? false : true );
 	}

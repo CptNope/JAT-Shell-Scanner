@@ -75,7 +75,7 @@ if ( is_multisite() ) {
 // The step lock, cached core checksums and release manifests.
 $wp2ss_table = is_multisite() ? $wpdb->get_blog_prefix( get_main_site_id() ) . 'options' : $wpdb->options;
 $wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE option_name = %s", $wp2ss_table, 'wp2ss_lock' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Removes the scan lock row on uninstall.
-foreach ( array( 'wp2ss_core_', 'wp2ss_manifest_', 'wp2ss_err_' ) as $wp2ss_prefix ) {
+foreach ( array( 'wp2ss_core_', 'wp2ss_manifest_', 'wp2ss_err_', 'wp2ss_fseen_' ) as $wp2ss_prefix ) {
 	$wp2ss_like = '%' . $wpdb->esc_like( $wp2ss_prefix ) . '%';
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wp2ss_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Removes the plugin's cached checksums and messages on uninstall.
 	if ( is_multisite() ) {
